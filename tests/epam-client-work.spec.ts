@@ -5,7 +5,9 @@ test('navigate from Services to EPAM Client Work', async ({ page }) => {
   await page.goto('https://www.epam.com/');
 
   // Use the Services header navigation to open the Services landing page.
-  await page.getByRole('link', { name: 'Services', exact: true }).click();
+  // The homepage carousel can overlap the header hit area, so force the
+  // Services link click while retaining the accessible role/name locator.
+  await page.getByRole('link', { name: 'Services', exact: true }).click({ force: true });
   await expect(page).toHaveURL(/\/services\/?$/);
 
   // Follow the prominent link to the Client Work page.
